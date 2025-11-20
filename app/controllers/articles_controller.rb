@@ -20,8 +20,6 @@ class ArticlesController < ApplicationController
       ids = Array(article_params[:category_ids]).reject(&:blank?).map(&:to_i)
       @article.category_ids = ids if ids.present?
       @article.reload
-      # Broadcast to Action Cable
-      ActionCable.server.broadcast("notifications", { type: "article_created" })
       render json: @article, status: :created, location: @article
     else
       render json: @article.errors, status: :unprocessable_content

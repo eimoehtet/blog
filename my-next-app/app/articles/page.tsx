@@ -1,4 +1,4 @@
-import ArticlesTable from "../ArticlesTable";
+import ArticlesTable from "./ArticlesTable";
 
 export default function ArticlesPage() {
   return (
